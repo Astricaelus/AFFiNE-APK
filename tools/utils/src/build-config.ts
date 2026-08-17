@@ -12,6 +12,10 @@ export function getBuildConfig(
   buildFlags: BuildFlags
 ): BUILD_CONFIG_TYPE {
   const distribution = PackageToDistribution.get(pkg.name);
+  // Release CI rewrites workspace package versions before bundling. Local
+  // builds from a tagged checkout can provide the same release version without
+  // modifying every package.json file.
+  const appVersion = process.env.AFFINE_VERSION ?? pkg.version;
 
   if (!distribution) {
     throw new Error(`Distribution for ${pkg.name} is not found`);
@@ -40,9 +44,9 @@ export function getBuildConfig(
         isAdmin: distribution === 'admin',
 
         appBuildType: 'stable' as const,
-        appVersion: pkg.version,
+        appVersion,
         // editorVersion: pkg.dependencies['@blocksuite/affine'],
-        editorVersion: pkg.version,
+        editorVersion: appVersion,
         githubUrl: 'https://github.com/toeverything/AFFiNE',
         changelogUrl: 'https://affine.pro/what-is-new',
         downloadUrl: 'https://affine.pro/download',

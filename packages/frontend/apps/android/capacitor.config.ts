@@ -18,7 +18,9 @@ const config: CapacitorConfig & AppConfig = {
   appId: 'app.affine.pro',
   appName: 'AFFiNE',
   webDir: 'dist',
-  affineVersion: packageJson.version,
+  // Release CI rewrites package.json before syncing Capacitor. A local tagged
+  // build can instead provide the release version through AFFINE_VERSION.
+  affineVersion: process.env.AFFINE_VERSION ?? packageJson.version,
   android: {
     path: 'App',
     buildOptions: {

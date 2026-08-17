@@ -99,7 +99,6 @@ class MainActivity : BridgeActivity(), AIButtonPlugin.Callback, AFFiNEThemePlugi
 
     override fun load() {
         super.load()
-        AuthInitializer.initialize(bridge)
         configureEditorWebView()
     }
 
